@@ -168,20 +168,33 @@ const mockProducts: Product[] = [
 export default function Shop() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Alle");
+  const [selectedManufacturer, setSelectedManufacturer] = useState("Alle");
   const [showOnlyOffers, setShowOnlyOffers] = useState(false);
   const [showOnlyAvailable, setShowOnlyAvailable] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
   const categories = ["Alle", ...new Set(mockProducts.map(p => p.category))];
 
+  const manufacturers = [
+    "Alle",
+    "AIKO Solar",
+    "Jinko",
+    "Jolywood",
+    "Longi",
+    "Solar Fabrik",
+    "Tongwei",
+    "Trina"
+  ];
+
   const filteredProducts = mockProducts.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          product.manufacturer.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "Alle" || product.category === selectedCategory;
+    const matchesManufacturer = selectedManufacturer === "Alle" || product.manufacturer === selectedManufacturer;
     const matchesOffer = !showOnlyOffers || product.isOffer;
     const matchesAvailable = !showOnlyAvailable || product.availability === "Sofort verfügbar";
 
-    return matchesSearch && matchesCategory && matchesOffer && matchesAvailable;
+    return matchesSearch && matchesCategory && matchesManufacturer && matchesOffer && matchesAvailable;
   });
 
   const addToCart = (product: Product) => {
@@ -285,110 +298,148 @@ export default function Shop() {
                 ))}
               </div>
             </div>
+
+            <div>
+              <p className="text-sm font-medium mb-2">Hersteller</p>
+              <Select value={selectedManufacturer} onValueChange={setSelectedManufacturer}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Hersteller wählen" />
+                </SelectTrigger>
+                <SelectContent>
+                  {manufacturers.map(manufacturer => (
+                    <SelectItem key={manufacturer} value={manufacturer}>
+                      {manufacturer}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </CardContent>
         </Card>
       )}
 
-      {/* Products Grid */}
-      <div className="space-y-3">
+      {/* Products Grid - Memodo Style: 2 columns */}
+      <div className="grid grid-cols-2 gap-3">
         {filteredProducts.map(product => (
-          <Card key={product.id} className="overflow-hidden">
-            {product.image && (
-              <div className="relative">
+          <Card key={product.id} className="overflow-hidden bg-white border border-gray-200 hover:shadow-lg transition-shadow relative group">
+            {/* Product Image */}
+            <div className="relative bg-white p-4">
+              {product.image && (
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="w-full h-32 object-cover"
+                  className="w-full aspect-square object-contain"
                 />
-                <div className="absolute top-2 right-2 flex gap-1">
-                  {product.isOffer && (
-                    <Badge className="bg-red-500 text-xs">
-                      -{Math.round(((product.oldPrice! - product.price) / product.oldPrice!) * 100)}%
-                    </Badge>
-                  )}
-                  {product.isBestseller && (
-                    <Badge className="bg-yellow-500 text-xs">
-                      <Star className="w-3 h-3" />
-                    </Badge>
-                  )}
-                </div>
+              )}
+              {/* Badges */}
+              <div className="absolute top-2 right-2 flex flex-col gap-1">
+                {product.isOffer && (
+                  <div className="bg-[#dc001d] text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">
+                    SALE
+                  </div>
+                )}
+                {product.isBestseller && (
+                  <div className="bg-[#f59e0b] text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">
+                    TOP
+                  </div>
+                )}
               </div>
-            )}
-            <CardContent className="p-4">
-              <div className="flex justify-between items-start mb-2">
-                <div className="flex gap-2">
-                  <Badge variant="outline" className="text-xs">{product.category}</Badge>
-                </div>
+            </div>
+
+            {/* Product Info */}
+            <CardContent className="p-3 pt-2 border-t border-gray-100">
+              {/* Manufacturer */}
+              <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-1 font-medium">
+                {product.manufacturer}
+              </p>
+
+              {/* Product Name */}
+              <h3 className="text-xs font-semibold text-gray-900 mb-2 line-clamp-2 leading-snug min-h-[2.25rem]">
+                {product.name}
+              </h3>
+
+              {/* Availability Status */}
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className={`w-2 h-2 rounded-full ${
+                  product.availability === "Sofort verfügbar"
+                    ? "bg-green-500"
+                    : product.availability === "2-3 Tage"
+                    ? "bg-orange-500"
+                    : "bg-red-500"
+                }`} />
+                <span className="text-[10px] text-gray-600">
+                  {product.availability}
+                </span>
               </div>
 
-              <h3 className="font-semibold mb-1 text-sm">{product.name}</h3>
-              <p className="text-xs text-gray-600 mb-3">{product.manufacturer}</p>
-
-              <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-xl font-bold text-blue-600">€{product.price.toFixed(2)}</span>
-                {product.oldPrice && (
-                  <span className="text-sm text-gray-500 line-through">
-                    €{product.oldPrice.toFixed(2)}
+              {/* Price */}
+              <div className="mb-3">
+                {product.oldPrice ? (
+                  <div className="space-y-0.5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-base font-bold text-[#dc001d]">
+                        €{product.price.toFixed(2)}
+                      </span>
+                      <span className="text-xs text-gray-400 line-through">
+                        €{product.oldPrice.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-green-600 font-medium">
+                      Sie sparen €{(product.oldPrice - product.price).toFixed(2)}
+                    </div>
+                  </div>
+                ) : (
+                  <span className="text-base font-bold text-gray-900">
+                    €{product.price.toFixed(2)}
                   </span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-xs">
-                  <Package className="w-4 h-4" />
-                  <span className={
-                    product.availability === "Sofort verfügbar"
-                      ? "text-green-600 font-medium"
-                      : product.availability === "2-3 Tage"
-                      ? "text-orange-600"
-                      : "text-red-600"
-                  }>
-                    {product.availability}
-                  </span>
-                </div>
-                <p className="text-xs text-gray-600">
-                  {product.stock > 0 ? `${product.stock} Stück` : "Nicht verfügbar"}
-                </p>
-              </div>
-
+              {/* Add to Cart Button */}
               <Button
                 onClick={() => addToCart(product)}
-                className="w-full"
+                className="w-full h-9 text-xs font-semibold bg-[#0066cc] hover:bg-[#0052a3] transition-colors"
                 disabled={product.stock === 0}
-                size="sm"
               >
-                <ShoppingCart className="w-4 h-4 mr-2" />
+                <ShoppingCart className="w-4 h-4 mr-1.5" />
                 In den Warenkorb
               </Button>
+
+              {/* Stock Info */}
+              {product.stock > 0 && product.stock < 50 && (
+                <p className="text-[10px] text-orange-600 mt-1.5 text-center">
+                  Nur noch {product.stock} auf Lager
+                </p>
+              )}
             </CardContent>
           </Card>
         ))}
       </div>
 
+      {/* No Products Found */}
       {filteredProducts.length === 0 && (
-        <Card>
-          <CardContent className="p-8 text-center">
-            <Package className="w-12 h-12 mx-auto text-gray-300 mb-3" />
-            <p className="text-gray-600">Keine Produkte gefunden.</p>
-          </CardContent>
-        </Card>
+        <div className="col-span-2 py-12 text-center">
+          <Package className="w-16 h-16 mx-auto text-gray-300 mb-4" />
+          <p className="text-gray-600 text-sm mb-4">Keine Produkte gefunden</p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setSearchTerm("");
+              setSelectedCategory("Alle");
+              setSelectedManufacturer("Alle");
+            }}
+          >
+            Filter zurücksetzen
+          </Button>
+        </div>
       )}
 
-      {/* Bottom Hint */}
-      {!showOnlyOffers && !showOnlyAvailable && filteredProducts.length > 0 && (
-        <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
-          <CardContent className="p-4">
-            <div className="flex items-start gap-3">
-              <TrendingUp className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
-              <div>
-                <p className="font-medium text-green-900 text-sm">Tipp: Nutzen Sie die Filter!</p>
-                <p className="text-xs text-green-700 mt-1">
-                  Finden Sie schneller was Sie suchen - nach Kategorien, Angeboten oder Verfügbarkeit.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      {/* Product Count */}
+      {filteredProducts.length > 0 && (
+        <div className="col-span-2 text-center py-3 text-xs text-gray-500 border-t border-gray-200">
+          {filteredProducts.length} {filteredProducts.length === 1 ? "Produkt" : "Produkte"}
+        </div>
       )}
     </div>
   );
