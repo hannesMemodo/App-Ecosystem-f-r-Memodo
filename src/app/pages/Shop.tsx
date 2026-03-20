@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../components/ui/card";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -166,6 +167,7 @@ const mockProducts: Product[] = [
 ];
 
 export default function Shop() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Alle");
   const [selectedManufacturer, setSelectedManufacturer] = useState("Alle");
@@ -321,7 +323,11 @@ export default function Shop() {
       {/* Products Grid - Memodo Style: 2 columns */}
       <div className="grid grid-cols-2 gap-3">
         {filteredProducts.map(product => (
-          <Card key={product.id} className="overflow-hidden bg-white border border-gray-200 hover:shadow-lg transition-shadow relative group">
+          <Card
+            key={product.id}
+            className="overflow-hidden bg-white border border-gray-200 hover:shadow-lg transition-shadow relative group cursor-pointer"
+            onClick={() => navigate(`/product/${product.id}`)}
+          >
             {/* Product Image */}
             <div className="relative bg-white p-4">
               {product.image && (
@@ -397,7 +403,10 @@ export default function Shop() {
 
               {/* Add to Cart Button */}
               <Button
-                onClick={() => addToCart(product)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  addToCart(product);
+                }}
                 className="w-full h-9 text-xs font-semibold bg-[#0066cc] hover:bg-[#0052a3] transition-colors"
                 disabled={product.stock === 0}
               >

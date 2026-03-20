@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Shop from "./pages/Shop";
+import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Orders from "./pages/Orders";
 import InstallerRequests from "./pages/InstallerRequests";
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: Shop },
       { path: "shop", Component: Shop },
+      { path: "product/:id", Component: ProductDetail },
       { path: "cart", Component: Cart },
       { path: "orders", Component: Orders },
       { path: "installer-requests", Component: InstallerRequests },
