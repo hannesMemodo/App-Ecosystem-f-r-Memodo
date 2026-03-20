@@ -87,7 +87,15 @@ const wrappedData = {
     "Sie haben genug Solar-Panels für ein kleines Dorf bestellt! 🏘️",
     "Ihre Bestellungen wiegen zusammen etwa 187 Tonnen - so viel wie 3 Lastwagen! 🚛",
     "Die von Ihnen bestellten Panels könnten eine Fläche von 6 Fußballfeldern bedecken! ⚽",
-  ]
+  ],
+
+  // Shopping Habits
+  favoriteOrderTime: "Vormittags (9-12 Uhr)",
+  favoriteWeekday: "Dienstag",
+  biggestOrder: 52847,
+  longestStreak: 8, // Wochen in Folge
+  firstOrderDate: "3. Januar 2025",
+  lastOrderDate: "18. Dezember 2025",
 };
 
 export default function MemodoWrapped() {
@@ -130,6 +138,49 @@ export default function MemodoWrapped() {
               <p className="text-xs text-purple-700 mt-1">Eine Reise durch 2025</p>
             </div>
           </motion.div>
+        </div>
+      ),
+    },
+
+    // Solar Power (kWp) - SEITE 2
+    {
+      id: "kwp",
+      content: (
+        <div className="text-center space-y-5 p-6">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1, rotate: 360 }}
+            transition={{ duration: 1, type: "spring" }}
+          >
+            <div className="w-24 h-24 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mb-4">
+              <Sun className="w-14 h-14 text-white" />
+            </div>
+          </motion.div>
+          <h2 className="text-xl font-semibold text-gray-700">Sie haben verbaut</h2>
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", delay: 0.3 }}
+          >
+            <p className="text-7xl font-black bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent">
+              {wrappedData.totalKwp.toLocaleString()}
+            </p>
+          </motion.div>
+          <p className="text-2xl font-bold text-gray-900">kWp Solarleistung</p>
+          <div className="space-y-3 mt-4">
+            <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-4 border border-yellow-300">
+              <p className="text-sm font-semibold text-orange-900">
+                ☀️ {wrappedData.totalPanels.toLocaleString()} Solar-Module
+              </p>
+              <p className="text-xs text-orange-700 mt-2">
+                Das sind {Math.round(wrappedData.totalPanels / 365)} Module pro Tag!
+              </p>
+            </div>
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-300">
+              <p className="text-xs text-green-700 mb-1">⚡ Genug Energie für</p>
+              <p className="text-2xl font-black text-green-900">{wrappedData.homesEquivalent} Haushalte</p>
+            </div>
+          </div>
         </div>
       ),
     },
@@ -209,42 +260,6 @@ export default function MemodoWrapped() {
       ),
     },
 
-    // Solar Power (kWp)
-    {
-      id: "kwp",
-      content: (
-        <div className="text-center space-y-5 p-6">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1, rotate: 360 }}
-            transition={{ duration: 1, type: "spring" }}
-          >
-            <div className="w-24 h-24 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mb-4">
-              <Sun className="w-14 h-14 text-white" />
-            </div>
-          </motion.div>
-          <h2 className="text-xl font-semibold text-gray-700">Installierte Solarleistung</h2>
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", delay: 0.3 }}
-          >
-            <p className="text-7xl font-black bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent">
-              {wrappedData.totalKwp.toLocaleString()}
-            </p>
-          </motion.div>
-          <p className="text-2xl font-bold text-gray-900">kWp</p>
-          <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-4 border border-yellow-300">
-            <p className="text-sm font-semibold text-orange-900">
-              ☀️ {wrappedData.totalPanels.toLocaleString()} Solar-Module
-            </p>
-            <p className="text-xs text-orange-700 mt-2">
-              Genug Energie für {wrappedData.homesEquivalent} Haushalte!
-            </p>
-          </div>
-        </div>
-      ),
-    },
 
     // CO2 Savings
     {
@@ -496,6 +511,44 @@ export default function MemodoWrapped() {
       ),
     },
 
+    // Shopping Habits
+    {
+      id: "habits",
+      content: (
+        <div className="text-center space-y-5 p-6">
+          <motion.div
+            animate={{
+              rotate: [0, 10, -10, 0],
+            }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <div className="w-20 h-20 mx-auto bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center">
+              <Calendar className="w-10 h-10 text-white" />
+            </div>
+          </motion.div>
+          <h2 className="text-xl font-semibold text-gray-700">Ihre Bestellgewohnheiten</h2>
+          <div className="space-y-3 mt-4">
+            <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-4 border border-blue-200">
+              <p className="text-xs text-blue-700 mb-1">⏰ Lieblings-Bestellzeit</p>
+              <p className="text-lg font-bold text-blue-900">{wrappedData.favoriteOrderTime}</p>
+            </div>
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
+              <p className="text-xs text-purple-700 mb-1">📅 Lieblings-Wochentag</p>
+              <p className="text-lg font-bold text-purple-900">{wrappedData.favoriteWeekday}</p>
+            </div>
+            <div className="bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-4 border border-orange-200">
+              <p className="text-xs text-orange-700 mb-1">💪 Längste Bestell-Serie</p>
+              <p className="text-lg font-bold text-orange-900">{wrappedData.longestStreak} Wochen in Folge</p>
+            </div>
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-300">
+              <p className="text-xs text-green-700 mb-1">🏆 Größte Einzelbestellung</p>
+              <p className="text-2xl font-black text-green-900">€{wrappedData.biggestOrder.toLocaleString()}</p>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+
     // Fun Facts
     {
       id: "funfacts",
@@ -525,15 +578,23 @@ export default function MemodoWrapped() {
       ),
     },
 
-    // Achievements
+    // Achievements (Finale Slide)
     {
       id: "achievements",
       content: (
         <div className="space-y-4 p-6">
           <div className="text-center mb-4">
-            <Trophy className="w-12 h-12 mx-auto text-yellow-600 mb-2" />
-            <h2 className="text-2xl font-bold text-gray-900">Erfolge</h2>
-            <p className="text-xs text-gray-600 mt-1">{wrappedData.achievements.length} Achievements freigeschaltet!</p>
+            <motion.div
+              animate={{
+                rotate: [0, 10, -10, 0],
+                scale: [1, 1.1, 1],
+              }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              <Trophy className="w-12 h-12 mx-auto text-yellow-600 mb-2" />
+            </motion.div>
+            <h2 className="text-2xl font-bold text-gray-900">Ihre Erfolge</h2>
+            <p className="text-xs text-gray-600 mt-1">{wrappedData.achievements.length} Achievements freigeschaltet! 🎉</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {wrappedData.achievements.map((achievement, index) => (
@@ -553,44 +614,18 @@ export default function MemodoWrapped() {
               </motion.div>
             ))}
           </div>
-        </div>
-      ),
-    },
-
-    // Outro
-    {
-      id: "outro",
-      content: (
-        <div className="text-center space-y-6 p-6">
           <motion.div
-            animate={{
-              scale: [1, 1.1, 1],
-            }}
-            transition={{ duration: 2, repeat: Infinity }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            className="text-center mt-4 pt-4 border-t border-gray-200"
           >
-            <div className="w-24 h-24 mx-auto bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 rounded-full flex items-center justify-center mb-4">
-              <span className="text-5xl">🎉</span>
-            </div>
-          </motion.div>
-          <h2 className="text-3xl font-black text-gray-900">Danke!</h2>
-          <p className="text-lg text-gray-700 leading-relaxed">
-            Für ein fantastisches Jahr {wrappedData.year}
-          </p>
-          <div className="bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 rounded-2xl p-6 border-2 border-purple-300 mt-6">
-            <p className="text-sm font-semibold text-purple-900 mb-2">
-              Gemeinsam für eine nachhaltige Zukunft
+            <p className="text-sm font-semibold text-purple-900 mb-1">
+              Danke für ein fantastisches Jahr 2025! 🎊
             </p>
             <p className="text-xs text-purple-700">
-              Wir freuen uns auf 2026 mit Ihnen!
+              Gemeinsam für eine nachhaltige Zukunft ☀️🌱
             </p>
-          </div>
-          <motion.div
-            animate={{
-              y: [0, -10, 0],
-            }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            <p className="text-2xl mt-6">⚡🌱☀️</p>
           </motion.div>
         </div>
       ),
@@ -598,22 +633,27 @@ export default function MemodoWrapped() {
   ];
 
   const nextSlide = () => {
-    setDirection(1);
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
+    if (currentSlide < slides.length - 1) {
+      setDirection(1);
+      setCurrentSlide(currentSlide + 1);
+    }
   };
 
   const prevSlide = () => {
-    setDirection(-1);
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+    if (currentSlide > 0) {
+      setDirection(-1);
+      setCurrentSlide(currentSlide - 1);
+    }
   };
 
   const variants = {
     enter: (direction: number) => ({
       x: direction > 0 ? 1000 : -1000,
       opacity: 0,
+      zIndex: 0,
     }),
     center: {
-      zIndex: 1,
+      zIndex: 10,
       x: 0,
       opacity: 1,
     },
@@ -638,35 +678,37 @@ export default function MemodoWrapped() {
       </div>
 
       {/* Main Slide Area */}
-      <Card className="relative overflow-hidden shadow-xl" style={{ minHeight: '550px' }}>
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.div
-            key={currentSlide}
-            custom={direction}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.2 },
-            }}
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            <CardContent className="w-full h-full flex items-center justify-center">
-              {slides[currentSlide].content}
-            </CardContent>
-          </motion.div>
-        </AnimatePresence>
+      <div className="relative">
+        <Card className="relative overflow-hidden shadow-xl" style={{ minHeight: '550px' }}>
+          <AnimatePresence initial={false} custom={direction} mode="wait">
+            <motion.div
+              key={currentSlide}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{
+                x: { type: "spring", stiffness: 300, damping: 30 },
+                opacity: { duration: 0.2 },
+              }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <CardContent className="w-full h-full flex items-center justify-center">
+                {slides[currentSlide].content}
+              </CardContent>
+            </motion.div>
+          </AnimatePresence>
+        </Card>
 
-        {/* Navigation */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-3 px-4">
+        {/* Navigation - Outside Card */}
+        <div className="absolute bottom-4 left-0 right-0 flex justify-center items-center gap-3 px-4 z-50 pointer-events-auto">
           <Button
             variant="outline"
             size="icon"
             onClick={prevSlide}
             disabled={currentSlide === 0}
-            className="rounded-full h-10 w-10 shadow-lg"
+            className="rounded-full h-10 w-10 shadow-lg bg-white hover:bg-gray-100"
           >
             <ChevronLeft className="w-5 h-5" />
           </Button>
@@ -693,12 +735,12 @@ export default function MemodoWrapped() {
             size="icon"
             onClick={nextSlide}
             disabled={currentSlide === slides.length - 1}
-            className="rounded-full h-10 w-10 shadow-lg"
+            className="rounded-full h-10 w-10 shadow-lg bg-white hover:bg-gray-100"
           >
             <ChevronRight className="w-5 h-5" />
           </Button>
         </div>
-      </Card>
+      </div>
 
       {/* Progress */}
       <div className="text-center text-xs text-gray-500">
