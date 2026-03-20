@@ -1,18 +1,21 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Card, CardContent } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-import { 
+import {
   User,
-  Gift, 
-  HelpCircle, 
+  Gift,
+  HelpCircle,
   Star,
   ChevronRight,
   Settings,
   Bell,
-  CreditCard
+  CreditCard,
+  Package,
+  LogOut
 } from "lucide-react";
 
 export default function Profile() {
+  const navigate = useNavigate();
   const menuItems = [
     {
       title: "Memodo Wrapped",
@@ -24,12 +27,12 @@ export default function Profile() {
       badge: "Neu",
     },
     {
-      title: "Support & Wissensdatenbank",
-      description: "Hilfe & Anleitungen",
-      icon: HelpCircle,
-      path: "/support",
-      color: "text-green-600",
-      bgColor: "bg-green-50",
+      title: "Meine Bestellungen",
+      description: "Bestellübersicht und Status",
+      icon: Package,
+      path: "/orders",
+      color: "text-blue-600",
+      bgColor: "bg-blue-50",
     },
     {
       title: "Produktvorschläge einreichen",
@@ -44,8 +47,8 @@ export default function Profile() {
       description: "Gespeicherte Artikel ansehen",
       icon: CreditCard,
       path: "/cart",
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
+      color: "text-orange-600",
+      bgColor: "bg-orange-50",
     },
   ];
 
@@ -53,6 +56,11 @@ export default function Profile() {
     { title: "Kontoeinstellungen", icon: Settings },
     { title: "Benachrichtigungen", icon: Bell },
   ];
+
+  const handleLogout = () => {
+    localStorage.removeItem("memodo_auth");
+    navigate("/login");
+  };
 
   return (
     <div className="space-y-4">
@@ -64,7 +72,7 @@ export default function Profile() {
               <User className="w-8 h-8 text-blue-600" />
             </div>
             <div>
-              <h2 className="text-xl font-bold">Willkommen zurück!</h2>
+              <h2 className="text-xl font-bold">Hans P. Bexxter</h2>
               <p className="text-sm text-gray-600">Gold Partner • Top 5%</p>
             </div>
           </div>
@@ -122,6 +130,16 @@ export default function Profile() {
           })}
         </div>
       </div>
+
+      {/* Logout Button */}
+      <Button
+        variant="outline"
+        className="w-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+        onClick={handleLogout}
+      >
+        <LogOut className="w-5 h-5 mr-2" />
+        Abmelden
+      </Button>
     </div>
   );
 }

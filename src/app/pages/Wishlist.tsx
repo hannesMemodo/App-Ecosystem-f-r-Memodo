@@ -122,16 +122,10 @@ export default function Wishlist() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-start">
-        <div>
-          <h2 className="text-2xl font-bold">Produktvorschläge einreichen</h2>
-          <p className="text-sm text-gray-600 mt-1">Wünsche und Ideen mitteilen</p>
-        </div>
-        <Button size="sm" onClick={() => setShowAddForm(!showAddForm)}>
-          <Plus className="w-4 h-4 mr-2" />
-          Neu
-        </Button>
-      </div>
+      <Button className="w-full" onClick={() => setShowAddForm(!showAddForm)}>
+        <Plus className="w-4 h-4 mr-2" />
+        Produktvorschlag einreichen
+      </Button>
 
       {/* Info Banner */}
       <Card className="bg-blue-50 border-blue-200">

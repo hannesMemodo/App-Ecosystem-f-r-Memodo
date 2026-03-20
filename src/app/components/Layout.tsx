@@ -1,14 +1,10 @@
 import { Outlet, Link, useNavigate, useLocation } from "react-router";
 import {
-  Home,
   ShoppingCart,
   Users,
-  Star,
-  LogOut,
   Menu,
   HelpCircle
 } from "lucide-react";
-import { Button } from "./ui/button";
 import { useState, useEffect } from "react";
 
 export default function Layout() {
@@ -26,17 +22,11 @@ export default function Layout() {
     }
   }, [navigate]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("memodo_auth");
-    navigate("/login");
-  };
-
   if (!isAuthenticated) {
     return null;
   }
 
   const navItems = [
-    { path: "/", icon: Home, label: "Home" },
     { path: "/shop", icon: ShoppingCart, label: "Shop" },
     { path: "/installer-requests", icon: Users, label: "Anfragen" },
     { path: "/support", icon: HelpCircle, label: "Hilfe" },
@@ -48,16 +38,7 @@ export default function Layout() {
       {/* Mobile Header */}
       <header className="bg-white border-b sticky top-0 z-50 shadow-sm">
         <div className="px-4 py-3">
-          <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-blue-600">memodo</h1>
-            <Button 
-              variant="ghost" 
-              size="icon"
-              onClick={handleLogout}
-            >
-              <LogOut className="w-5 h-5" />
-            </Button>
-          </div>
+          <h1 className="text-2xl font-bold text-blue-600">memodo</h1>
         </div>
       </header>
 
@@ -68,10 +49,11 @@ export default function Layout() {
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-50">
-        <div className="grid grid-cols-5 h-16">
+        <div className="grid grid-cols-4 h-16">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
+            const showBadge = item.path === "/installer-requests";
             return (
               <Link
                 key={item.path}
@@ -82,7 +64,14 @@ export default function Layout() {
                     : "text-gray-500"
                 }`}
               >
-                <Icon className={`w-6 h-6 ${isActive ? "fill-blue-600" : ""}`} />
+                <div className="relative">
+                  <Icon className={`w-6 h-6 ${isActive ? "fill-blue-600" : ""}`} />
+                  {showBadge && (
+                    <div className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">
+                      8
+                    </div>
+                  )}
+                </div>
                 <span className="text-xs font-medium">{item.label}</span>
               </Link>
             );

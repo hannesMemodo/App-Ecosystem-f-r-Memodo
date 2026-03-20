@@ -239,36 +239,6 @@ export default function InstallerRequests() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h2 className="text-2xl font-bold">Installateur-Anfragen</h2>
-        <p className="text-sm text-gray-600 mt-1">Vermitteln & verdienen</p>
-      </div>
-
-      {/* Premium Service Banner */}
-      <Card className="bg-gradient-to-r from-purple-600 to-blue-600 text-white border-0">
-        <CardContent className="p-4">
-          <div className="flex items-start gap-3">
-            <DollarSign className="w-6 h-6 mt-1 shrink-0" />
-            <div>
-              <h3 className="font-bold mb-1">Premium Service</h3>
-              <p className="text-sm text-purple-100 mb-2">
-                Verdienen Sie 5-10% Provision pro Vermittlung!
-              </p>
-              <div className="flex gap-4 text-xs">
-                <div>
-                  <p className="text-purple-200">Privat</p>
-                  <p className="font-bold">5%</p>
-                </div>
-                <div>
-                  <p className="text-purple-200">Gewerbe</p>
-                  <p className="font-bold">7-10%</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       {/* Stats */}
       <div className="grid grid-cols-4 gap-2">
         {stats.map((stat) => {

@@ -125,11 +125,6 @@ export default function Support() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h2 className="text-2xl font-bold">Support</h2>
-        <p className="text-sm text-gray-600 mt-1">Hilfe & Wissensdatenbank</p>
-      </div>
-
       {/* Quick Contact Cards */}
       <div className="grid grid-cols-3 gap-3">
         <Card className="active:scale-95 transition-transform">

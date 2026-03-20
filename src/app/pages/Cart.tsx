@@ -194,18 +194,10 @@ export default function Cart() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-2xl font-bold">Gespeicherte Warenkörbe</h2>
-          <p className="text-sm text-gray-600 mt-1">
-            Verwalten Sie Ihre Projekt-Warenkörbe
-          </p>
-        </div>
-        <Button size="sm" onClick={createNewCart}>
-          <Plus className="w-4 h-4 mr-2" />
-          Neu
-        </Button>
-      </div>
+      <Button className="w-full" onClick={createNewCart}>
+        <Plus className="w-4 h-4 mr-2" />
+        Neuen Warenkorb anlegen
+      </Button>
 
       {/* Info Banner */}
       <Card className="bg-blue-50 border-blue-200">
