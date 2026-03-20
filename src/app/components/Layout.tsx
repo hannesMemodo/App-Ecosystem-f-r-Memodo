@@ -11,6 +11,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [newRequestsCount, setNewRequestsCount] = useState(0);
 
   useEffect(() => {
     // Check if user is authenticated
@@ -21,6 +22,13 @@ export default function Layout() {
       setIsAuthenticated(true);
     }
   }, [navigate]);
+
+  useEffect(() => {
+    // Set initial count from mock data
+    // Note: This won't update dynamically when requests change on the InstallerRequests page
+    // For a real app, you'd use a state management solution like Context or Redux
+    setNewRequestsCount(1); // Based on mockRequests having 1 "Neu" request
+  }, []);
 
   if (!isAuthenticated) {
     return null;
@@ -53,7 +61,7 @@ export default function Layout() {
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
-            const showBadge = item.path === "/installer-requests";
+            const showBadge = item.path === "/installer-requests" && newRequestsCount > 0;
             return (
               <Link
                 key={item.path}
@@ -68,7 +76,7 @@ export default function Layout() {
                   <Icon className={`w-6 h-6 ${isActive ? "fill-blue-600" : ""}`} />
                   {showBadge && (
                     <div className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">
-                      8
+                      {newRequestsCount}
                     </div>
                   )}
                 </div>
