@@ -1,0 +1,56 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
+/dist
+/tmp
+/out-tsc
+
+# dependencies
+/node_modules
+/tools/**/node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+CLAUDE.local.md
+CLAUDE.md
+.claude
+.claude-dev
+.mcp.json
+
+# misc
+/.angular
+/.sass-cache
+/connect.lock
+**/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+/.cache
+/jest.config.js
+**/.jest/**
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# env file
+env.ts
+.env
+/apps/web-e2e/cypress.env.json
+
+
+
+
